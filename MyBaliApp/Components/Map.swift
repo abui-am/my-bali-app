@@ -7,38 +7,15 @@
 
 import SwiftUI
 
-
-struct Emoji : Identifiable{
-    var id: UUID = UUID()
-    var loc: [Double] = []
-    let text: String
-    var name : String
-}
-
 struct Map: View {
-    var emojis: [Emoji] = [
-        Emoji(loc: [100,50] , text: "⛰️", name : "Mount Agung"  ),
-        Emoji(loc: [200,100] , text: "⛰️", name : "Mount Subang"),
-        Emoji(loc: [300,100] , text: "🌊", name : "Nusa Dua"),
-        Emoji(loc: [200,80] , text: "🍳", name: "Fat Tony Burger"),
-        Emoji(loc: [190,120] , text: "🍳", name: "Fat Tony Burger"),
-        Emoji(loc: [140,100] , text: "🍔",name: "Fat Tony Burger"),
-        Emoji(loc: [300,90], text : "🏖️",  name: "Pantai Kapuk"),
-        Emoji(loc: [280,70], text : "🏖️",  name: "Pantai Kapuk 2"),
-        Emoji(loc: [260,60], text : "🏖️",  name: "Pantai Kapuk 3"),
-        Emoji(loc: [240,30], text : "🏖️",  name: "Pantai Kapuk 4"),
-        Emoji(loc: [20,30], text : "🏖️",  name: "Pantai Belanda"),
-        Emoji(loc: [30,20], text : "🏖️",  name: "Pantai Belanda")
-        
-        
-    ]
+    
     var body: some View {
         VStack() {
             VStack {
                 Image(.map)
                     .overlay(
-                        ForEach(emojis) { emoji in
-                                EmojiPin(emoji: emoji)
+                        ForEach(destinationList) { place in
+                            EmojiPin(emoji: place.emoji)
                         }
                     )
             }
@@ -52,9 +29,12 @@ struct Map: View {
         .frame(height: 480)
         .overlay(
             VStack {
+                let byType = Dictionary(grouping: destinationList, by: \.type)
                 HStack(spacing: 12) {
-                    Badge("2 Mountains")
-                    Badge("1 Beach")
+                    ForEach(Array(byType.keys.sorted()), id: \.self) { type in
+                        let count = byType[type]?.count ?? 0
+                        Badge("\(count) \(type.capitalized)")
+                    }
                 }
                 .padding(12)
             }
@@ -63,8 +43,11 @@ struct Map: View {
         .overlay(
             VStack(alignment: .leading) {
                 Text("Recent:")
-                Badge("⛰️ Mount Agung")
-            }.padding(12)
+                if let last = destinationList.last {
+                    Badge("\(last.emoji.text) \(last.name)")
+                }
+            }
+            .padding(12)
             , alignment: .bottomLeading
         )
         .background(.gray.opacity(0.05))

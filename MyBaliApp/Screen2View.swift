@@ -7,39 +7,6 @@
 
 import SwiftUI
 
-struct DestinationList : Identifiable {
-    var id: UUID
-    
-    var image: ImageResource
-    var name: String
-    var type: String // beach, restaurant
-    var halal: String // partial, full, none
-    var priceRangeFrom: any Numeric
-    var priceRangeTo: any Numeric
-    
-}
-
-var destinationList: [DestinationList] = [
-    DestinationList(
-        id: UUID(),
-        image: .ubud,
-        name: "Ubud",
-        type: "beach",
-        halal: "partial",
-        priceRangeFrom: 100000,
-        priceRangeTo: 200000
-    ),
-    DestinationList(
-        id: UUID(),
-        image: .nusaDua,
-        name: "Nusa Dua",
-        type: "beach",
-        halal: "full",
-        priceRangeFrom: 50000,
-        priceRangeTo: 100000
-    ),
-]
-
 struct Screen2View: View {
     var body: some View {
         
